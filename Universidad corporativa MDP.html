@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universidad Corporativa</title>
+<style>
+  :root{
+    --azul-oscuro:#01606D;
+    --azul:#09CCD1;
+    --azul-claro:#D5F5F6;
+    --acento:#A6A3A4;
+    --fondo:#F4F7FB;
+    --texto:#1B263B;
+    --blanco:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.6;
+  }
+  header{
+    background: #01606D;
+    color:var(--blanco);
+    padding:60px 20px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 10px;
+    font-size:2.6rem;
+    letter-spacing:1px;
+  }
+  header p{
+    max-width:700px;
+    margin:0 auto;
+    font-size:1.1rem;
+    color:var(--azul-claro);
+  }
+  nav{
+    background:#D5F5F6;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:12px 0;
+  }
+  nav a{
+    color:#01606D;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    opacity:0.9;
+  }
+  nav a:hover{ opacity:1; text-decoration:underline; }
+
+  section{
+    max-width:1000px;
+    margin:0 auto;
+    padding:50px 20px;
+  }
+  h2{
+    color:var(--azul-oscuro);
+    border-left:5px solid var(--acento);
+    padding-left:12px;
+    font-size:1.8rem;
+  }
+  .intro p{
+    font-size:1.05rem;
+    max-width:750px;
+  }
+
+  .cursos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:24px;
+    margin-top:30px;
+  }
+  .curso-card{
+    background:var(--blanco);
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 4px 14px rgba(11,37,69,0.08);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .curso-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(11,37,69,0.15);
+  }
+  .curso-card h3{
+    color:var(--azul);
+    margin-top:0;
+  }
+  .curso-card p{
+    font-size:0.95rem;
+    color:#3a3a3a;
+  }
+  .curso-card a{
+    align-self:flex-start;
+    margin-top:12px;
+    color:var(--blanco);
+    background:var(--acento);
+    padding:8px 16px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.9rem;
+  }
+  .curso-card a:hover{ background: #09CCD1; }
+
+  #registro{
+    max-width:none;
+    margin:0;
+    background:#D5F5F6;
+    padding:60px 20px;
+  }
+  .registro-layout{
+    max-width:1000px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .registro-titulo{
+    flex:1 1 320px;
+    max-width:420px;
+    padding-top:8px;
+  }
+  .registro-titulo h2{
+    margin-top:0;
+  }
+  .registro-titulo p{
+    color:#3a3a3a;
+    font-size:1rem;
+  }
+  form{
+    background:transparent;
+    border-radius:12px;
+    padding:0;
+    flex:1 1 420px;
+    max-width:500px;
+    margin-top:20px;
+    box-shadow:none;
+  }
+  form label{
+    display:block;
+    font-weight:600;
+    margin:14px 0 6px;
+    color:var(--azul-oscuro);
+  }
+  form input, form select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #ccd6e0;
+    border-radius:6px;
+    font-size:1rem;
+  }
+  form button{
+    margin-top:22px;
+    background:var(--azul-oscuro);
+    color:var(--blanco);
+    border:none;
+    padding:12px 22px;
+    border-radius:6px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+  }
+  form button:hover{ background:var(--azul); }
+ 
+  #mensaje-confirmacion{
+    display:none;
+    margin-top:16px;
+    background:#E4F7E9;
+    color:#1E7B34;
+    border:1px solid #1E7B34;
+    padding:12px 16px;
+    border-radius:8px;
+    font-weight:600;
+  }
+
+  footer{
+    text-align:center;
+    padding:24px;
+    background:var(--azul-oscuro);
+    color:var(--azul-claro);
+    font-size:0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Universidad Corporativa</h1>
+  <p>El espacio de aprendizaje continuo de nuestra organización, donde cada colaborador puede crecer, actualizar sus competencias y potenciar su carrera.</p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#cursos">Cursos</a>
+  <a href="#registro">Inscripción</a>
+</nav>
+
+<section id="inicio" class="intro">
+  <h2>¿Qué es la Universidad Corporativa?</h2>
+  <p>
+    La Universidad Corporativa es la plataforma de formación interna diseñada para fortalecer las competencias
+    técnicas y humanas de nuestros colaboradores. Su objetivo es acompañar el desarrollo profesional de cada
+    persona, alineando el aprendizaje con las metas estratégicas de la organización y fomentando una cultura
+    de mejora continua, innovación y liderazgo en todos los niveles.
+  </p>
+</section>
+
+<section id="cursos">
+  <h2>Cursos Disponibles</h2>
+  <div class="cursos">
+
+    <div class="curso-card">
+      <div>
+        <h3>Liderazgo Efectivo</h3>
+        <p>Desarrolla habilidades para dirigir equipos, motivar personas y tomar decisiones estratégicas en entornos cambiantes.</p>
+      </div>
+      <a href="#" onclick="return mostrarInfo('Liderazgo Efectivo')">Más información</a>
+    </div>
+
+    <div class="curso-card">
+      <div>
+        <h3>Comunicación Asertiva</h3>
+        <p>Aprende a comunicar ideas con claridad, dar y recibir retroalimentación, y fortalecer las relaciones laborales.</p>
+      </div>
+      <a href="#" onclick="return mostrarInfo('Comunicación Asertiva')">Más información</a>
+    </div>
+
+    <div class="curso-card">
+      <div>
+        <h3>Gestión del Cambio</h3>
+        <p>Herramientas prácticas para liderar procesos de transformación organizacional con resiliencia y visión.</p>
+      </div>
+      <a href="#" onclick="return mostrarInfo('Gestión del Cambio')">Más información</a>
+    </div>
+
+    <div class="curso-card">
+      <div>
+        <h3>Excel para la Toma de Decisiones</h3>
+        <p>Domina herramientas de análisis de datos para reportes, indicadores y decisiones basadas en evidencia.</p>
+      </div>
+      <a href="#" onclick="return mostrarInfo('Excel para la Toma de Decisiones')">Más información</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="registro">
+    <div class="registro-layout">
+      <div class="registro-titulo">
+        <h2>Inscríbete a un Curso</h2>
+        <p>Selecciona el curso que más te interese y completa tus datos. Nuestro equipo te confirmará el cupo por correo electrónico.</p>
+      </div>
+    <form id="form-inscripcion">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+   
+      <label for="correo">Correo electrónico corporativo</label>
+      <input type="email" id="correo" name="correo" placeholder="nombre@empresa.com" required>
+   
+      <label for="curso">Selecciona un curso</label>
+      <select id="curso" name="curso" required>
+        <option value="">-- Selecciona una opción --</option>
+        <option value="Liderazgo Efectivo">Liderazgo Efectivo</option>
+        <option value="Comunicación Asertiva">Comunicación Asertiva</option>
+        <option value="Gestión del Cambio">Gestión del Cambio</option>
+        <option value="Excel para la Toma de Decisiones">Excel para la Toma de Decisiones</option>
+      </select>
+   
+      <button type="submit">Inscribirme</button>
+   
+      <div id="mensaje-confirmacion"></div>
+    </form>
+    </div>
+  </section>
+
+<footer>
+  &copy; 2026 Universidad Corporativa. Todos los derechos reservados.
+</footer>
+
+<script>
+  function mostrarInfo(nombreCurso){
+    alert("Curso: " + nombreCurso + "\n\nPróximamente encontrarás aquí el contenido detallado, la duración y los requisitos de este curso.");
+    return false;
+  }
+
+  document.getElementById('form-inscripcion').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const correo = document.getElementById('correo').value.trim();
+    const curso = document.getElementById('curso').value;
+
+    if(!nombre || !correo || !curso){
+      alert("Por favor completa todos los campos antes de enviar.");
+      return;
+    }
+
+    const mensaje = document.getElementById('mensaje-confirmacion');
+    mensaje.style.display = 'block';
+    mensaje.textContent = "¡Gracias, " + nombre + "! Tu inscripción al curso \"" + curso + "\" fue registrada. Te llegará un correo de confirmación a " + correo + ".";
+
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
